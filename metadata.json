@@ -1,0 +1,6 @@
+{
+  "name": "RouteMate",
+  "description": "Share Your Route, Save Your Time — Inter-city and intra-city carpooling and seat-sharing app tailored for Pakistan.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

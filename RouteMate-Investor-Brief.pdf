@@ -1,0 +1,2048 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+endobj
+4 0 obj
+<< /Length 8744 >>
+stream
+0.024 0.063 0.122 rg
+0.75 w
+0.024 0.063 0.122 RG
+40.00 687.89 515.28 118.00 re B
+0.020 0.588 0.412 rg
+40.00 687.89 7.00 118.00 re f
+0.020 0.588 0.412 rg
+60.00 772.89 178.00 17.00 re f
+BT
+/F2 7.8 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 67.00 778.39 Tm
+(INVESTOR & ARCHITECTURE BRIEF) Tj
+ET
+BT
+/F2 24.0 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 60.00 751.89 Tm
+(RouteMate Pakistan) Tj
+ET
+BT
+/F2 11.0 Tf
+0.820 0.980 0.900 rg
+1 0 0 1 60.00 731.89 Tm
+(Dual-Mode Inter-City & Daily Commute Carpooling Platform) Tj
+ET
+BT
+/F1 8.8 Tf
+0.780 0.840 0.910 rg
+1 0 0 1 60.00 709.89 Tm
+("Share Your Route, Save Your Time"  |  Full-Stack Web + Mobile PWA + Real-Time WebSockets) Tj
+ET
+0.980 0.988 0.996 rg
+0.80 w
+0.820 0.855 0.898 RG
+40.00 533.89 251.64 136.00 re B
+0.059 0.090 0.165 rg
+40.00 645.89 251.64 24.00 re f
+BT
+/F2 8.5 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 50.00 654.39 Tm
+(1. THE MOBILITY PROBLEM IN PAKISTAN) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 631.89 Tm
+(* Inter-City Friction: Daily commuters on routes like) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 621.49 Tm
+(Abbottabad <-> Islamabad or Lahore <-> Islamabad lose 2-4) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 611.09 Tm
+(hours at crowded bus stands \(addas\) with rigid timings.) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 600.69 Tm
+(* Daily Intra-City Struggle: University students and office) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 590.29 Tm
+(workers \(e.g., Alipur -> NUTECH, Khanna Pul, Faizabad\)) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 579.89 Tm
+(switch 2-3 public vans daily, paying high fares without) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 569.49 Tm
+(safety tracking.) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 559.09 Tm
+(* Empty Car Seats: Private car owners drive 3-4 empty) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 49.00 548.69 Tm
+(seats on identical daily routes despite rising fuel costs.) Tj
+ET
+0.925 0.992 0.961 rg
+0.80 w
+0.020 0.588 0.412 RG
+303.64 533.89 251.64 136.00 re B
+0.020 0.588 0.412 rg
+303.64 645.89 251.64 24.00 re f
+BT
+/F2 8.5 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 313.64 654.39 Tm
+(2. THE ROUTEMATE SOLUTION) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 631.89 Tm
+(* Two Dedicated Modes: Clean home split between Within) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 621.49 Tm
+(City \(Daily Commute\) and City-to-City \(Inter-City\) with) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 611.09 Tm
+(custom pickup stop \("Other Stop"\) flexibility.) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 600.69 Tm
+(* Bank-Grade Driver KYC: Every driver must upload 4) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 590.29 Tm
+(mandatory items \(CNIC, License, Vehicle Card, Live Face) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 579.89 Tm
+(Selfie\) before Admin approval unlocks ride posting.) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 569.49 Tm
+(* Zero-WhatsApp-Fee Coordination: Built-in WebSocket) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 559.09 Tm
+(real-time chat + Driver SMS Profile Hub eliminates costly) Tj
+ET
+BT
+/F1 8.2 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 312.64 548.69 Tm
+(recurring WhatsApp API fees.) Tj
+ET
+0.020 0.588 0.412 rg
+40.00 489.89 4.00 26.00 re f
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 52.00 506.89 Tm
+(PRODUCT PILLARS) Tj
+ET
+BT
+/F2 13.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 52.00 492.89 Tm
+(Why RouteMate Wins Trust & Unit Economics) Tj
+ET
+0.60 w
+0.820 0.855 0.898 RG
+40.00 485.89 m 555.28 485.89 l S
+1.000 1.000 1.000 rg
+0.70 w
+0.820 0.855 0.898 RG
+40.00 381.89 124.32 92.00 re B
+0.020 0.588 0.412 rg
+40.00 469.89 124.32 4.00 re f
+BT
+/F2 8.6 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 455.89 Tm
+(Dual-Mode Engine) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 48.00 440.89 Tm
+(Serves both daily) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 48.00 430.89 Tm
+(university/office routes and) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 48.00 420.89 Tm
+(inter-city highway corridors) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 48.00 410.89 Tm
+(in one mobile-first app.) Tj
+ET
+1.000 1.000 1.000 rg
+0.70 w
+0.820 0.855 0.898 RG
+170.32 381.89 124.32 92.00 re B
+0.024 0.063 0.122 rg
+170.32 469.89 124.32 4.00 re f
+BT
+/F2 8.6 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 178.32 455.89 Tm
+(4-Layer Driver KYC) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 178.32 440.89 Tm
+(CNIC + License + Vehicle) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 178.32 430.89 Tm
+(Card + Live Camera Face) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 178.32 420.89 Tm
+(Selfie reviewed server-side) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 178.32 410.89 Tm
+(by Trust & Safety Admin.) Tj
+ET
+1.000 1.000 1.000 rg
+0.70 w
+0.820 0.855 0.898 RG
+300.64 381.89 124.32 92.00 re B
+0.020 0.588 0.412 rg
+300.64 469.89 124.32 4.00 re f
+BT
+/F2 8.6 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 308.64 455.89 Tm
+(Zero-Fee Chat + SMS) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 308.64 440.89 Tm
+(In-app WebSocket chat +) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 308.64 430.89 Tm
+(Driver SMS/Profile Hub) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 308.64 420.89 Tm
+(unlocks phone numbers only) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 308.64 410.89 Tm
+(after seat confirmation.) Tj
+ET
+1.000 1.000 1.000 rg
+0.70 w
+0.820 0.855 0.898 RG
+430.96 381.89 124.32 92.00 re B
+0.024 0.063 0.122 rg
+430.96 469.89 124.32 4.00 re f
+BT
+/F2 8.6 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 438.96 455.89 Tm
+(3 Payment Channels) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 438.96 440.89 Tm
+(Supports Online \(JazzCash,) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 438.96 430.89 Tm
+(Easypaisa, Bank Raast\), Cash) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 438.96 420.89 Tm
+(to Driver, and RouteMate) Tj
+ET
+BT
+/F1 7.8 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 438.96 410.89 Tm
+(Wallet with auto-refunds.) Tj
+ET
+0.020 0.588 0.412 rg
+40.00 337.89 4.00 26.00 re f
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 52.00 354.89 Tm
+(BUSINESS & MONETIZATION MODEL) Tj
+ET
+BT
+/F2 13.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 52.00 340.89 Tm
+(High-Margin Asset-Light Carpooling Economics) Tj
+ET
+0.60 w
+0.820 0.855 0.898 RG
+40.00 333.89 m 555.28 333.89 l S
+0.024 0.063 0.122 rg
+0.50 w
+0.024 0.063 0.122 RG
+40.00 299.89 515.28 22.00 re B
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 48.00 307.39 Tm
+(Revenue / Cost Lever) Tj
+ET
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 203.00 307.39 Tm
+(How RouteMate Scales Sustainably) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 265.89 515.28 34.00 re B
+BT
+/F2 8.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 287.09 Tm
+(Platform Service Fee) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+195.00 299.89 m 195.00 265.89 l S
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 287.09 Tm
+(5% - 8% platform commission per confirmed seat \(collected digitally via Online/Wallet or) Tj
+ET
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 276.09 Tm
+(reconciled in driver ledger\).) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 231.89 515.28 34.00 re B
+BT
+/F2 8.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 253.09 Tm
+(University & Corporate Passes) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+195.00 265.89 m 195.00 231.89 l S
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 253.09 Tm
+(Verified student & enterprise badges \(e.g., NUTECH, NUST, IT Parks\) enabling recurring) Tj
+ET
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 242.09 Tm
+(monthly seat subscriptions.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 197.89 515.28 34.00 re B
+BT
+/F2 8.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 219.09 Tm
+(Inter-City Corridor Scale) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+195.00 231.89 m 195.00 197.89 l S
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 219.09 Tm
+(High ticket size \(PKR 800 - 3,500/seat\) on Abbottabad-Islamabad, Lahore-Islamabad, and) Tj
+ET
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 208.09 Tm
+(Karachi-Hyderabad routes.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 163.89 515.28 34.00 re B
+BT
+/F2 8.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 185.09 Tm
+(Lean Operating Cost) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+195.00 197.89 m 195.00 163.89 l S
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 185.09 Tm
+(Replaces paid per-message WhatsApp Business API bills with internal WebSocket chat +) Tj
+ET
+BT
+/F1 8.3 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 203.00 174.09 Tm
+(optional local Pakistani SMS gateway.) Tj
+ET
+0.50 w
+0.820 0.855 0.898 RG
+40.00 34.00 m 555.28 34.00 l S
+BT
+/F1 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 40.00 21.00 Tm
+(RouteMate Pakistan - Share Your Route, Save Your Time) Tj
+ET
+BT
+/F2 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 507.28 21.00 Tm
+(Page 1 of 4) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 9102 >>
+stream
+0.020 0.588 0.412 rg
+40.00 771.89 4.00 26.00 re f
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 52.00 788.89 Tm
+(CORE CAPABILITIES) Tj
+ET
+BT
+/F2 13.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 52.00 774.89 Tm
+(Complete Product Features Implemented in RouteMate) Tj
+ET
+0.60 w
+0.820 0.855 0.898 RG
+40.00 767.89 m 555.28 767.89 l S
+0.024 0.063 0.122 rg
+0.50 w
+0.024 0.063 0.122 RG
+40.00 733.89 515.28 22.00 re B
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 48.00 741.39 Tm
+(Feature Module) Tj
+ET
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 206.00 741.39 Tm
+(Production Implementation & Investor Value) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 689.49 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 721.29 Tm
+(1. Welcome, Auth & Strong) Tj
+ET
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 710.49 Tm
+(Security) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 733.89 m 198.00 689.49 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 721.29 Tm
+(Dedicated Start Welcome screen with Login & Register flows \(Sign Out returns cleanly to) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 710.49 Tm
+(Welcome\). Enforces 8+ character passwords \(uppercase, lowercase, number, symbol\) and) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 699.69 Tm
+(mandatory Terms & Conditions acceptance modeled on inDrive/Uber/Careem safety rules.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 645.09 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 676.89 Tm
+(2. Dual Commute Discovery) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 689.49 m 198.00 645.09 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 676.89 Tm
+(Home opens with prominent Within City \(Daily Commute\) and City-to-City \(Inter-City\)) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 666.09 Tm
+(mode cards, instant origin/destination search, live seat availability badges, verified org) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 655.29 Tm
+(badges, and driver ratings.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 611.49 515.28 33.60 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 632.49 Tm
+(3. Flexible Pickup Stops \("Other"\)) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 645.09 m 198.00 611.49 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 632.49 Tm
+(Passengers select route waypoints \(e.g., Khanna Pul, Faizabad\) OR choose "Other Stop" to) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 621.69 Tm
+(enter exact custom highway/local pickup points \(e.g., Gami Adda\) without missing a ride.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 567.09 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 598.89 Tm
+(4. Driver Onboarding & 4-Doc KYC) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 611.49 m 198.00 567.09 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 598.89 Tm
+(Role choice at signup \("Passenger Only" vs "Driver & Passenger"\). Drivers submit Car) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 588.09 Tm
+(Model, Color, Number Plate + 4 private files: CNIC, Driving License, Vehicle Registration) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 577.29 Tm
+(Card, and Live Camera Face Verification Selfie.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 533.49 515.28 33.60 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 554.49 Tm
+(5. Passenger & Driver Name) Tj
+ET
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 543.69 Tm
+(Capture) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 567.09 m 198.00 533.49 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 554.49 Tm
+(Booking modal confirms Passenger Name; Offer-a-Ride modal confirms Driver Name. Both) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 543.69 Tm
+(sync to the server and show in Driver Confirmed Seats and Passenger ride tickets.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 499.89 515.28 33.60 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 520.89 Tm
+(6. Atomic Seat Booking Engine) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 533.49 m 198.00 499.89 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 520.89 Tm
+(Server-side atomic reservation prevents double-booking, ensures seats never drop below) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 510.09 Tm
+(0, blocks drivers from booking their own rides, and auto-marks "Car Full" at 0 seats.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 455.49 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 487.29 Tm
+(7. 3 Pakistan Payment Options) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 499.89 m 198.00 455.49 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 487.29 Tm
+(Checkout supports Online \(JazzCash, Easypaisa, Bank Raast + optional TID/Ref\), Cash to) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 476.49 Tm
+(Driver, and RouteMate Wallet \(server-managed balance with automatic wallet refunds on) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 465.69 Tm
+(cancellation\).) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 411.09 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 442.89 Tm
+(8. Driver Seat-Confirmed SMS +) Tj
+ET
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 432.09 Tm
+(Hub) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 455.49 m 198.00 411.09 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 442.89 Tm
+(Booking confirmation dispatches an SMS/alert to the driver \(via Twilio or local Pakistani) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 432.09 Tm
+(SMS gateway fallback\) and logs every confirmed passenger inside the Driver Profile "Seat) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 421.29 Tm
+(Confirmed" hub - saving WhatsApp API costs.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 366.69 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 398.49 Tm
+(9. Real-Time In-App Chat) Tj
+ET
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 387.69 Tm
+(\(WebSockets\)) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 411.09 m 198.00 366.69 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 398.49 Tm
+(Dedicated "Chats" tab in mobile bottom nav + Inbox screen + direct booking chat rooms.) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 387.69 Tm
+(Mutual +92 WhatsApp numbers remain hidden publicly and unlock ONLY after seat) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 376.89 Tm
+(confirmation.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 322.29 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 354.09 Tm
+(10. Complaints, Reviews & Admin) Tj
+ET
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 343.29 Tm
+(Panel) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 366.69 m 198.00 322.29 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 354.09 Tm
+(Post-ride 5-star reviews \(restricted to completed confirmed rides, 1 per ride\), direct "Add) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 343.29 Tm
+(Complaint" safety/fare reporting modal, and a server-protected Trust & Safety Admin) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 332.49 Tm
+(dashboard for reviewing private KYC files and complaints.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 277.89 515.28 44.40 re B
+BT
+/F2 8.1 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 309.69 Tm
+(11. Mobile-First & Iframe Ready) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+198.00 322.29 m 198.00 277.89 l S
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 309.69 Tm
+(Bottom navigation \(Home, Rides, Chats, Alerts, Profile\) with active tab highlighting, dvh) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 298.89 Tm
+(bottom sheets, safe-area padding, and dual Cookie + JS-memory Bearer auth for seamless) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 206.00 288.09 Tm
+(cross-site iframe & mobile usage.) Tj
+ET
+1.000 0.973 0.910 rg
+0.80 w
+0.961 0.620 0.043 RG
+40.00 211.89 515.28 56.00 re B
+BT
+/F2 8.5 Tf
+0.573 0.251 0.055 rg
+1 0 0 1 50.00 251.89 Tm
+(SECURITY-FIRST ARCHITECTURE \(AUDIT VERIFIED\)) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 50.00 237.89 Tm
+(All sensitive actions run server-side: private CNIC/license/selfie files are inaccessible to other users \(HTTP 403\), unverified drivers) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 50.00 227.39 Tm
+(cannot post rides \(enforced on server API\), fare/seat totals cannot be tampered from the browser, and admin endpoints verify) Tj
+ET
+BT
+/F1 8.1 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 50.00 216.89 Tm
+(server-side admin roles.) Tj
+ET
+BT
+/F2 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 40.00 817.89 Tm
+(ROUTEMATE  |  INVESTOR PITCH & SYSTEM ARCHITECTURE BRIEF) Tj
+ET
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 493.28 817.89 Tm
+(CONFIDENTIAL) Tj
+ET
+0.50 w
+0.820 0.855 0.898 RG
+40.00 812.89 m 555.28 812.89 l S
+0.50 w
+0.820 0.855 0.898 RG
+40.00 34.00 m 555.28 34.00 l S
+BT
+/F1 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 40.00 21.00 Tm
+(RouteMate Pakistan - Share Your Route, Save Your Time) Tj
+ET
+BT
+/F2 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 507.28 21.00 Tm
+(Page 2 of 4) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 11568 >>
+stream
+0.020 0.588 0.412 rg
+40.00 771.89 4.00 26.00 re f
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 52.00 788.89 Tm
+(FRONTEND STACK \(REACT 19 + TYPESCRIPT + TAILWIND CSS\)) Tj
+ET
+BT
+/F2 13.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 52.00 774.89 Tm
+(Complete Frontend File Inventory \(Deployable on Vercel / CDN\)) Tj
+ET
+0.60 w
+0.820 0.855 0.898 RG
+40.00 767.89 m 555.28 767.89 l S
+BT
+/F1 8.4 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 40.00 751.89 Tm
+(All 20 files below power the mobile-first user interface, state, types, and API communication. Zero secret keys exist in frontend files.) Tj
+ET
+0.024 0.063 0.122 rg
+0.50 w
+0.024 0.063 0.122 RG
+40.00 717.89 515.28 22.00 re B
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 48.00 725.39 Tm
+(Frontend File Path) Tj
+ET
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 244.00 725.39 Tm
+(Role & User-Facing Responsibility) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 690.49 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 707.99 Tm
+(index.html) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 717.89 m 236.00 690.49 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 707.69 Tm
+(Root HTML entry, mobile viewport settings, SEO & OpenGraph metadata for) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 698.09 Tm
+(RouteMate.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 672.69 515.28 17.80 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 680.59 Tm
+(src/main.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 690.49 m 236.00 672.69 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 680.29 Tm
+(React 19 DOM entry point mounting the application inside the browser root.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 645.29 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 662.79 Tm
+(src/index.css) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 672.69 m 236.00 645.29 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 662.49 Tm
+(Tailwind v4 global styling, saturated navy/emerald theme tokens, safe-area & mobile) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 652.89 Tm
+(scroll utilities.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 617.89 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 635.39 Tm
+(src/App.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 645.29 m 236.00 617.89 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 635.09 Tm
+(Main shell: top header, bottom nav \(Home, Rides, Chats, Alerts, Profile\), Home mode) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 625.49 Tm
+(cards \(Within City / City-to-City\), search filters, and modal orchestration.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 590.49 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 607.99 Tm
+(src/lib/api.ts) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 617.89 m 236.00 590.49 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 607.69 Tm
+(Authenticated fetch client: keeps session token in JS memory, injects Bearer & CSRF) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 598.09 Tm
+(headers, and loads private KYC blobs safely inside iframes.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 553.49 515.28 37.00 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 580.59 Tm
+(src/types/routemate.ts) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 590.49 m 236.00 553.49 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 580.29 Tm
+(Shared TypeScript contracts for UserProfile, Ride, Booking, PaymentMethod) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 570.69 Tm
+(\(online/cash/wallet\), OnlinePaymentChannel, ChatMessage, Complaint, and) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 561.09 Tm
+(Notification.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 526.09 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 543.59 Tm
+(src/data/mockData.ts) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 553.49 m 236.00 526.09 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 543.29 Tm
+(Curated Pakistan city & campus stop presets \(Islamabad, Abbottabad, Alipur, NUTECH,) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 533.69 Tm
+(Faizabad, Khanna Pul, Lahore, Rawalpindi\).) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 508.29 515.28 17.80 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 516.19 Tm
+(src/components/BrandMark.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 526.09 m 236.00 508.29 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 515.89 Tm
+(Official RouteMate emerald-and-navy vector brand emblem and wordmark component.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 471.29 515.28 37.00 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 498.39 Tm
+(src/components/AuthScreens.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 508.29 m 236.00 471.29 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 498.09 Tm
+(Welcome Screen \(Login / Register\), Sign-In screen, Registration form \(Passenger vs) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 488.49 Tm
+(Driver+Passenger toggle, vehicle inputs, strong 8-char password meter, Terms) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 478.89 Tm
+(checkbox\).) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 443.89 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 461.39 Tm
+(src/components/RideCard.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 471.29 m 236.00 443.89 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 461.09 Tm
+(Mobile-optimized ride listing card showing route, departure time, driver badge, vehicle) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 451.49 Tm
+(specs, remaining seats, and fare in PKR.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 406.89 515.28 37.00 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 433.99 Tm
+(src/components/RideDetailsModal.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 443.89 m 236.00 406.89 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 433.69 Tm
+(Seat booking sheet: stop picker with "Other Stop" input, Passenger Name field, seat) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 424.09 Tm
+(selector, 3 payments \(Online JazzCash/Easypaisa/Raast, Cash, Wallet\), and) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 414.49 Tm
+(phone/chat unlock.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 379.49 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 396.99 Tm
+(src/components/PostRideModal.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 406.89 m 236.00 379.49 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 396.69 Tm
+(Verified Driver ride creation modal: Driver Name input, Within-City vs City-to-City) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 387.09 Tm
+(selector, dynamic route waypoints, seat count \(1-4\), and fare per seat.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 352.09 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 369.59 Tm
+(src/components/ChatsInboxView.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 379.49 m 236.00 352.09 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 369.29 Tm
+(Dedicated In-App Chats inbox listing all confirmed passenger & driver ride rooms with) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 359.69 Tm
+(unread/status badges and one-tap live chat launch.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 324.69 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 342.19 Tm
+(src/components/BookingChatModal.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 352.09 m 236.00 324.69 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 341.89 Tm
+(Real-time WebSocket + REST chat room for confirmed rides with instant message) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 332.29 Tm
+(delivery, mutual mobile reveal banner, and reconnection fallback.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 297.29 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 314.79 Tm
+(src/components/MyRidesNotificationsProfile.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 324.69 m 236.00 297.29 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 314.49 Tm
+(My Rides \(bookings, cancellations, post-ride star ratings\), Notifications \(SMS/booking) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 304.89 Tm
+(alerts\), and Profile \(4-doc KYC uploader, Seat Confirmed driver hub, wallet, Sign Out\).) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 269.89 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 287.39 Tm
+(src/components/FaceCaptureModal.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 297.29 m 236.00 269.89 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 287.09 Tm
+(Live device camera selfie capture modal \(with fallback upload\) for mandatory driver) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 277.49 Tm
+(face verification.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 242.49 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 259.99 Tm
+(src/components/) Tj
+ET
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 250.39 Tm
+(PrivateDocumentPreviewModal.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 269.89 m 236.00 242.49 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 259.69 Tm
+(Authenticated private viewer that fetches owner/admin CNIC, License, Vehicle Card,) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 250.09 Tm
+(and Selfie files securely via Bearer token blob URLs.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 215.09 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 232.59 Tm
+(src/components/ComplaintModal.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 242.49 m 236.00 215.09 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 232.29 Tm
+(Direct passenger/driver safety & fare dispute submission modal linked to Admin) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 222.69 Tm
+(moderation.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 187.69 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 205.19 Tm
+(src/components/TermsModal.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 215.09 m 236.00 187.69 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 204.89 Tm
+(Comprehensive RouteMate Terms & Conditions viewer covering liability disclaimers) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 195.29 Tm
+(and safety standards.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 160.29 515.28 27.40 re B
+BT
+/F2 7.3 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 48.00 177.79 Tm
+(src/components/AdminPanel.tsx) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 187.69 m 236.00 160.29 l S
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 177.49 Tm
+(Trust & Safety Admin console to inspect private 4-doc KYC submissions,) Tj
+ET
+BT
+/F1 7.6 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 167.89 Tm
+(approve/reject driver accounts, and resolve user complaints.) Tj
+ET
+BT
+/F2 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 40.00 817.89 Tm
+(ROUTEMATE  |  INVESTOR PITCH & SYSTEM ARCHITECTURE BRIEF) Tj
+ET
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 493.28 817.89 Tm
+(CONFIDENTIAL) Tj
+ET
+0.50 w
+0.820 0.855 0.898 RG
+40.00 812.89 m 555.28 812.89 l S
+0.50 w
+0.820 0.855 0.898 RG
+40.00 34.00 m 555.28 34.00 l S
+BT
+/F1 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 40.00 21.00 Tm
+(RouteMate Pakistan - Share Your Route, Save Your Time) Tj
+ET
+BT
+/F2 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 507.28 21.00 Tm
+(Page 3 of 4) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 9513 >>
+stream
+0.020 0.588 0.412 rg
+40.00 771.89 4.00 26.00 re f
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 52.00 788.89 Tm
+(BACKEND STACK \(NODE.JS + EXPRESS + WEBSOCKET + POSTGRESQL\)) Tj
+ET
+BT
+/F2 13.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 52.00 774.89 Tm
+(Complete Backend, Database & Infrastructure File Inventory) Tj
+ET
+0.60 w
+0.820 0.855 0.898 RG
+40.00 767.89 m 555.28 767.89 l S
+BT
+/F1 8.5 Tf
+0.278 0.333 0.412 rg
+1 0 0 1 40.00 751.89 Tm
+(All business rules, seat locking, KYC authorization, password hashing, SMS alerts, and payment validation live strictly on the server.) Tj
+ET
+0.024 0.063 0.122 rg
+0.50 w
+0.024 0.063 0.122 RG
+40.00 715.89 515.28 22.00 re B
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 48.00 723.39 Tm
+(Backend / Infra File Path) Tj
+ET
+BT
+/F2 8.2 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 244.00 723.39 Tm
+(Server, Security & Database Responsibility) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 662.29 515.28 53.60 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 703.89 Tm
+(server.ts) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 715.89 m 236.00 662.29 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 703.39 Tm
+(Core Express HTTP server & WebSocket \(/ws/chat\) hub. Handles auth,) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 692.99 Tm
+(OTP/rate-limiting, magic-byte private KYC upload/streaming \(/api/documents/*\),) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 682.59 Tm
+(ride creation \(verified drivers only\), atomic seat booking \(/api/bookings\), 3 payment) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 672.19 Tm
+(channels, SMS dispatch, chat rooms, ratings, complaints, and Admin APIs.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 608.69 515.28 53.60 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 650.29 Tm
+(server/store.ts) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 662.29 m 236.00 608.69 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 649.79 Tm
+(Server state & cryptographic security utilities: HMAC-signed session tokens,) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 639.39 Tm
+(scrypt password hashing, password strength validator, OTP HMAC hashing,) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 628.99 Tm
+(rate-limit tracker, dual Cookie + Bearer token extraction, and seeded Pakistan) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 618.59 Tm
+(routes/accounts.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 555.09 515.28 53.60 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 596.69 Tm
+(supabase/schema.sql) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 608.69 m 236.00 555.09 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 596.19 Tm
+(Production PostgreSQL database schema: profiles \(with 4 KYC verification flags) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 585.79 Tm
+(& vehicle fields\), rides, bookings \(online/cash/wallet + payment_channel +) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 575.39 Tm
+(payment_reference\), payments, wallet_transactions, booking_messages,) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 564.99 Tm
+(complaints, and atomic SQL function book_ride_seat\(\).) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 501.49 515.28 53.60 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 543.09 Tm
+(supabase/rls_policies.sql) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 555.09 m 236.00 501.49 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 542.59 Tm
+(PostgreSQL Row Level Security \(RLS\) & private storage bucket policies: isolates) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 532.19 Tm
+(private KYC buckets to owner + admin, masks driver/passenger phones before) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 521.79 Tm
+(confirmation, enforces server-only role/wallet updates, and validates review) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 511.39 Tm
+(eligibility.) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 468.69 515.28 32.80 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 489.49 Tm
+(supabase/functions/notify-driver-whatsapp/) Tj
+ET
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 479.09 Tm
+(index.ts) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 501.49 m 236.00 468.69 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 488.99 Tm
+(Serverless Edge Function template for dispatching external driver booking) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 478.59 Tm
+(notifications via webhook/SMS/WhatsApp gateway.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 425.49 515.28 43.20 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 456.69 Tm
+(private_uploads/docs/) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 468.69 m 236.00 425.49 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 456.19 Tm
+(Server-side path-confined private disk vault storing uploaded CNIC, Driving) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 445.79 Tm
+(License, Vehicle Registration Card, and Face Selfie binaries \(never exposed as) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 435.39 Tm
+(static public URLs\).) Tj
+ET
+1.000 1.000 1.000 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 382.29 515.28 43.20 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 413.49 Tm
+(.env.example) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 425.49 m 236.00 382.29 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 412.99 Tm
+(Server environment contract listing secret keys: ADMIN_PASSWORD, Twilio/Local) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 402.59 Tm
+(SMS gateway keys, Supabase URL & service_role key, and optional JazzCash /) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 392.19 Tm
+(PayFast merchant keys.) Tj
+ET
+0.957 0.969 0.984 rg
+0.45 w
+0.820 0.855 0.898 RG
+40.00 349.49 515.28 32.80 re B
+BT
+/F2 7.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 370.29 Tm
+(package.json / tsconfig.json / vite.config.ts) Tj
+ET
+0.40 w
+0.820 0.855 0.898 RG
+236.00 382.29 m 236.00 349.49 l S
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 369.79 Tm
+(Full-stack build & runtime configuration \(Express + Vite dev middleware +) Tj
+ET
+BT
+/F1 8.0 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 244.00 359.39 Tm
+(production TypeScript/Vite bundler\).) Tj
+ET
+0.020 0.588 0.412 rg
+40.00 313.49 4.00 26.00 re f
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 52.00 330.49 Tm
+(DEPLOYMENT & INTEGRATION BLUEPRINT) Tj
+ET
+BT
+/F2 13.5 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 52.00 316.49 Tm
+(How Frontend & Backend Connect in Production) Tj
+ET
+0.60 w
+0.820 0.855 0.898 RG
+40.00 309.49 m 555.28 309.49 l S
+0.925 0.992 0.961 rg
+0.85 w
+0.020 0.588 0.412 RG
+40.00 209.49 163.76 88.00 re B
+0.020 0.588 0.412 rg
+40.00 277.49 163.76 20.00 re f
+BT
+/F2 7.6 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 48.00 284.49 Tm
+(1. FRONTEND \(VERCEL / PWA\)) Tj
+ET
+BT
+/F2 8.2 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 48.00 264.49 Tm
+(React 19 + Tailwind SPA \(dist/\)) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 48.00 250.49 Tm
+(* Mobile-first UI & Bottom Nav) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 48.00 240.29 Tm
+(* Bearer token in JS memory) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 48.00 230.09 Tm
+(* Connects via HTTPS + WSS) Tj
+ET
+0.937 0.965 1.000 rg
+0.85 w
+0.118 0.251 0.686 RG
+215.76 209.49 163.76 88.00 re B
+0.118 0.251 0.686 rg
+215.76 277.49 163.76 20.00 re f
+BT
+/F2 7.6 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 223.76 284.49 Tm
+(2. API + REALTIME SERVER) Tj
+ET
+BT
+/F2 8.2 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 223.76 264.49 Tm
+(Node.js + Express + ws \(Cloud Run\)) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 223.76 250.49 Tm
+(* Auth, KYC checks & Atomic Booking) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 223.76 240.29 Tm
+(* Real-time WebSocket Chat) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 223.76 230.09 Tm
+(* SMS Gateway & Private Vault) Tj
+ET
+0.957 0.969 0.984 rg
+0.85 w
+0.024 0.063 0.122 RG
+391.52 209.49 163.76 88.00 re B
+0.024 0.063 0.122 rg
+391.52 277.49 163.76 20.00 re f
+BT
+/F2 7.6 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 399.52 284.49 Tm
+(3. DATABASE + STORAGE) Tj
+ET
+BT
+/F2 8.2 Tf
+0.024 0.063 0.122 rg
+1 0 0 1 399.52 264.49 Tm
+(Supabase PostgreSQL + RLS) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 399.52 250.49 Tm
+(* Persistent Users, Rides & Wallet) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 399.52 240.29 Tm
+(* Row Level Security Policies) Tj
+ET
+BT
+/F1 7.8 Tf
+0.118 0.161 0.231 rg
+1 0 0 1 399.52 230.09 Tm
+(* Private Encrypted KYC Bucket) Tj
+ET
+0.024 0.063 0.122 rg
+0.75 w
+0.024 0.063 0.122 RG
+40.00 143.89 515.28 49.60 re B
+0.020 0.588 0.412 rg
+40.00 143.89 5.00 49.60 re f
+BT
+/F2 9.0 Tf
+0.820 0.980 0.900 rg
+1 0 0 1 54.00 177.49 Tm
+(LIVE WORKING PROTOTYPE READY FOR INVESTOR DEMO) Tj
+ET
+BT
+/F1 8.0 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 54.00 162.49 Tm
+(Demo accounts \(Passenger, Verified Driver, and Trust & Safety Admin\) are pre-seeded for immediate walkthroughs of booking, 4-doc) Tj
+ET
+BT
+/F1 8.0 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 54.00 151.69 Tm
+(KYC approval, SMS alerts, and live WebSocket chat.) Tj
+ET
+BT
+/F2 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 40.00 817.89 Tm
+(ROUTEMATE  |  INVESTOR PITCH & SYSTEM ARCHITECTURE BRIEF) Tj
+ET
+BT
+/F2 7.5 Tf
+0.020 0.588 0.412 rg
+1 0 0 1 493.28 817.89 Tm
+(CONFIDENTIAL) Tj
+ET
+0.50 w
+0.820 0.855 0.898 RG
+40.00 812.89 m 555.28 812.89 l S
+0.50 w
+0.820 0.855 0.898 RG
+40.00 34.00 m 555.28 34.00 l S
+BT
+/F1 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 40.00 21.00 Tm
+(RouteMate Pakistan - Share Your Route, Save Your Time) Tj
+ET
+BT
+/F2 7.5 Tf
+0.392 0.455 0.545 rg
+1 0 0 1 507.28 21.00 Tm
+(Page 4 of 4) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000000236 00000 n 
+0000009032 00000 n 
+0000009174 00000 n 
+0000018328 00000 n 
+0000018470 00000 n 
+0000030091 00000 n 
+0000030233 00000 n 
+0000039799 00000 n 
+0000039943 00000 n 
+trailer
+<< /Size 13 /Root 12 0 R >>
+startxref
+39993
+%%EOF
