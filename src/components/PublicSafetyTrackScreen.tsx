@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Car, CheckCircle2, Clock, MapPin, PhoneCall, ShieldCheck, Star } from 'lucide-react';
 import type { SafetyTrackPayload, TripStage } from '../types/routemate';
 import { RouteMapWidget } from './RouteMapWidget';
+import { apiFetch } from '../lib/api';
 
 interface PublicSafetyTrackScreenProps {
   shareToken: string;
@@ -30,7 +31,7 @@ export const PublicSafetyTrackScreen: React.FC<PublicSafetyTrackScreenProps> = (
     let active = true;
     const load = async () => {
       try {
-        const resp = await fetch(`/api/safety/track/${encodeURIComponent(shareToken)}`);
+        const resp = await apiFetch(`/api/safety/track/${encodeURIComponent(shareToken)}`);
         const data = (await resp.json()) as { tracking?: SafetyTrackPayload; error?: string };
         if (!active) return;
         if (!resp.ok || !data.tracking) {

@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import heroEntrance from '../assets/images/hero_routemate_entrance_1796758043051.jpg';
 import bannerMotorway from '../assets/images/banner_motorway_intercity_1796758043457.jpg';
-import { apiFetch, setSessionToken } from '../lib/api';
+import { apiFetch, rememberRefreshToken, setSessionToken } from '../lib/api';
 import { DriverAvatar, RouteMateLogo } from './BrandMark';
 import { TermsModal } from './TermsModal';
 import { FaceCaptureModal } from './FaceCaptureModal';
@@ -271,10 +271,55 @@ export function LoginScreen({
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // Admin accounts sign in with a second step: a 6-digit authenticator-app code.
+  const [mfaToken, setMfaToken] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
+
+  const submitMfaCode = async () => {
+    const code = mfaCode.replace(/\D/g, '');
+    if (code.length !== 6) {
+      setError('Enter the 6-digit code from your authenticator app.');
+      return;
+    }
+    setLoading(true);
+    try {
+      const resp = await apiFetch('/api/auth/mfa/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mfaToken, code }),
+      });
+      const data = (await resp.json()) as {
+        user?: UserProfile;
+        sessionToken?: string;
+        refreshToken?: string;
+        error?: string;
+        code?: string;
+      };
+      if (!resp.ok || !data.user) {
+        if (data.code === 'MFA_TOKEN_INVALID') {
+          setMfaToken(null);
+          setMfaCode('');
+        }
+        setError(data.error ?? 'Invalid code.');
+        return;
+      }
+      if (data.sessionToken) setSessionToken(data.sessionToken);
+      await rememberRefreshToken(data);
+      onLoginSuccess(data.user);
+    } catch {
+      setError('Network error while verifying the code.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    if (mfaToken) {
+      await submitMfaCode();
+      return;
+    }
 
     const clean = phoneDigits.replace(/\D/g, '');
     if (clean.length < 10) {
@@ -296,13 +341,22 @@ export function LoginScreen({
       const data = (await resp.json()) as {
         user?: UserProfile;
         sessionToken?: string;
+        refreshToken?: string;
+        mfaRequired?: boolean;
+        mfaToken?: string;
         error?: string;
       };
+      if (resp.ok && data.mfaRequired && data.mfaToken) {
+        setMfaToken(data.mfaToken);
+        setMfaCode('');
+        return;
+      }
       if (!resp.ok || !data.user) {
         setError(data.error ?? 'Could not sign in.');
         return;
       }
       if (data.sessionToken) setSessionToken(data.sessionToken);
+      await rememberRefreshToken(data);
       onLoginSuccess(data.user);
     } catch {
       setError('Network error while signing in.');
@@ -477,6 +531,34 @@ export function LoginScreen({
               </div>
             </div>
 
+            {mfaToken && (
+              <div>
+                <label
+                  htmlFor="login-mfa"
+                  className="block text-sm font-semibold text-[#050A14] mb-1.5"
+                >
+                  Authenticator code
+                </label>
+                <div className="relative">
+                  <ShieldCheck className="w-4 h-4 text-[#059669] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    id="login-mfa"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    autoFocus
+                    placeholder="6-digit code"
+                    value={mfaCode}
+                    onChange={(e) => setMfaCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    className="w-full min-h-[48px] pl-10 pr-3.5 rounded-xl border border-slate-200 focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 text-sm font-mono tracking-widest text-[#050A14] focus:outline-none"
+                  />
+                </div>
+                <p className="mt-1.5 text-xs text-slate-500">
+                  Admin accounts need the code from your authenticator app.
+                </p>
+              </div>
+            )}
+
             {error && (
               <p className="text-xs text-red-600 bg-red-50 px-3.5 py-2.5 rounded-xl font-medium">
                 {error}
@@ -488,7 +570,7 @@ export function LoginScreen({
               disabled={loading}
               className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm"
             >
-              <span>{loading ? 'Signing in...' : 'Sign In to RouteMate'}</span>
+              <span>{loading ? 'Signing in...' : mfaToken ? 'Verify code' : 'Sign In to RouteMate'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
@@ -656,6 +738,7 @@ export function RegisterScreen({
         return;
       }
       if (data.sessionToken) setSessionToken(data.sessionToken);
+      await rememberRefreshToken(data as { refreshToken?: string });
 
       let latestUser = data.user;
 

@@ -26,7 +26,7 @@ import {
 import heroEntrance from './assets/images/hero_routemate_entrance_1796758043051.jpg';
 import bannerWithinCity from './assets/images/banner_within_city_commute_1796758043344.jpg';
 import bannerMotorway from './assets/images/banner_motorway_intercity_1796758043457.jpg';
-import { apiFetch, getSessionToken, setSessionToken } from './lib/api';
+import { apiFetch, forgetRefreshToken, getSessionToken, getWsUrl, restoreNativeSession, setSessionToken } from './lib/api';
 import {
   INTER_CITY_LOCATIONS,
   INTRA_CITY_LOCATIONS,
@@ -165,8 +165,7 @@ export default function App() {
 
   useEffect(() => {
     if (!currentUser) return;
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/chat`);
+    const ws = new WebSocket(getWsUrl());
     ws.onopen = () => {
       const token = getSessionToken();
       ws.send(JSON.stringify({ type: 'chat:auth', token }));
@@ -214,6 +213,7 @@ export default function App() {
     let active = true;
     (async () => {
       try {
+        await restoreNativeSession();
         const [demoResp, ridesResp, meResp] = await Promise.all([
           apiFetch('/api/demo-accounts'),
           apiFetch('/api/rides'),
@@ -571,6 +571,7 @@ export default function App() {
       // Ignore
     }
     setSessionToken(null);
+    await forgetRefreshToken();
     setCurrentUser(null);
     setBookings([]);
     setDriverBookings([]);

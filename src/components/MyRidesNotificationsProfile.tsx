@@ -25,6 +25,16 @@ import {
 } from 'lucide-react';
 import { resolveLocationCoords } from '../data/mockData';
 import { apiFetch } from '../lib/api';
+
+function formatNotificationTime(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  const diffMin = Math.round((Date.now() - date.getTime()) / 60000);
+  if (diffMin < 1) return 'Just now';
+  if (diffMin < 60) return `${diffMin} min ago`;
+  if (diffMin < 24 * 60) return `${Math.round(diffMin / 60)} h ago`;
+  return date.toLocaleDateString('en-PK', { day: 'numeric', month: 'short' });
+}
 import { DriverAvatar } from './BrandMark';
 import { FaceCaptureModal } from './FaceCaptureModal';
 import { PrivateDocumentPreviewModal } from './PrivateDocumentPreviewModal';
@@ -873,7 +883,7 @@ export function NotificationsView({
                     {item.title}
                   </p>
                   <span className="text-xs text-slate-400 whitespace-nowrap shrink-0">
-                    {item.created_at}
+                    {formatNotificationTime(item.created_at)}
                   </span>
                 </div>
                 <p className="text-sm text-slate-600 mt-1 leading-relaxed">{item.message}</p>
