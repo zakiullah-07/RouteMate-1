@@ -1,0 +1,651 @@
+openapi: 3.1.0
+info:
+  title: RouteMate API
+  version: 1.0.0
+  description: |
+    Backend API for RouteMate (web app + Android app).
+
+    **Envelope.** Every JSON response is either `{ "ok": true, "data": … }` or
+    `{ "ok": false, "error": "…", "code": "…", "requestId": "…" }`. The schemas below describe
+    `data`. `src/lib/api.ts` unwraps the envelope for the screens.
+
+    **Auth.** Send `Authorization: Bearer <sessionToken>` (15-minute access token). When it
+    expires you get `401 TOKEN_EXPIRED`; call `POST /api/auth/refresh` and retry.
+    Web: the refresh token is an HttpOnly cookie (`rm_refresh`, Path=/api/auth), and cookie calls
+    need the `X-Requested-With` header. Android: send `X-Client-Platform: mobile`, keep
+    `refreshToken` from the body in secure storage, and send it to `/api/auth/refresh`.
+
+    **Realtime.** WebSocket `/ws/chat`; see docs/BACKEND.md.
+servers:
+  - url: /
+security:
+  - bearer: []
+tags:
+  - name: system
+  - name: auth
+  - name: account
+  - name: rides
+  - name: bookings
+  - name: profile
+  - name: documents
+  - name: safety
+  - name: admin
+
+paths:
+  /api/health:
+    get: { tags: [system], security: [], summary: Liveness, responses: { '200': { $ref: '#/components/responses/Ok' } } }
+  /api/ready:
+    get: { tags: [system], security: [], summary: Readiness (database reachable), responses: { '200': { $ref: '#/components/responses/Ok' }, '503': { $ref: '#/components/responses/Error' } } }
+  /api/config:
+    get:
+      tags: [system]
+      security: []
+      summary: Public feature flags for the app
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/OkEnvelope'
+                  - properties:
+                      data:
+                        type: object
+                        properties:
+                          paymentMethods: { type: array, items: { $ref: '#/components/schemas/PaymentMethod' } }
+                          demoAccountsEnabled: { type: boolean }
+                          phoneVerificationRequired: { type: boolean }
+                          smsConfigured: { type: boolean }
+                          pushConfigured: { type: boolean }
+                          termsVersion: { type: string }
+                          passwordPolicy: { type: object }
+
+  # ── Auth ────────────────────────────────────────────────────────────────────
+  /api/demo-accounts:
+    get: { tags: [auth], security: [], summary: Demo accounts (empty list unless ENABLE_DEMO_ACCOUNTS), responses: { '200': { $ref: '#/components/responses/Ok' } } }
+  /api/auth/demo-login:
+    post:
+      tags: [auth]
+      security: []
+      summary: One-tap demo sign-in (development only; 403 DEMO_DISABLED in production)
+      requestBody: { $ref: '#/components/requestBodies/DemoLogin' }
+      responses: { '200': { $ref: '#/components/responses/Session' }, '403': { $ref: '#/components/responses/Error' } }
+  /api/auth/me:
+    get:
+      tags: [auth]
+      security: [{ bearer: [] }, { refreshCookie: [] }]
+      summary: Current user. With no bearer token, restores the session from the refresh cookie.
+      responses: { '200': { $ref: '#/components/responses/Session' } }
+  /api/auth/refresh:
+    post:
+      tags: [auth]
+      security: [{ refreshCookie: [] }, {}]
+      summary: Rotate the refresh token and get a new access token
+      description: |
+        A refresh token works once. Replaying an old one (more than 30 s after it was used)
+        revokes the session: `401 SESSION_REVOKED`. A parallel refresh within 30 s gets
+        `401 REFRESH_RACE`: wait a moment and retry (another tab already rotated the cookie).
+      requestBody:
+        required: false
+        content: { application/json: { schema: { type: object, properties: { refreshToken: { type: string, description: Mobile only } } } } }
+      responses: { '200': { $ref: '#/components/responses/Session' }, '401': { $ref: '#/components/responses/Error' } }
+  /api/auth/login:
+    post:
+      tags: [auth]
+      security: []
+      summary: Sign in with phone + password
+      description: |
+        Admins get `{ mfaRequired: true, mfaToken }` instead of a session; then call
+        `/api/auth/mfa/verify`. Errors: 401 INVALID_CREDENTIALS, 403 ACCOUNT_DELETION_PENDING,
+        403 ACCOUNT_DISABLED, 403 MFA_ENROLLMENT_REQUIRED, 429 RATE_LIMITED.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/PhonePassword' } } }
+      responses:
+        '200':
+          description: Session, or an MFA challenge
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/OkEnvelope'
+                  - properties:
+                      data:
+                        oneOf:
+                          - $ref: '#/components/schemas/Session'
+                          - type: object
+                            properties: { mfaRequired: { const: true }, mfaToken: { type: string, description: Valid for 5 minutes } }
+        '401': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /api/auth/mfa/verify:
+    post:
+      tags: [auth]
+      security: []
+      summary: Second sign-in step for admins (authenticator code)
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [mfaToken, code], properties: { mfaToken: { type: string }, code: { type: string, pattern: '^\d{6}$' } } } } }
+      responses: { '200': { $ref: '#/components/responses/Session' }, '401': { $ref: '#/components/responses/Error' } }
+  /api/auth/register:
+    post:
+      tags: [auth]
+      security: []
+      summary: Create an account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [full_name, phoneDigits, password, accepted_terms]
+              properties:
+                full_name: { type: string, minLength: 3, maxLength: 80 }
+                phoneDigits: { $ref: '#/components/schemas/PhoneDigits' }
+                password: { $ref: '#/components/schemas/NewPassword' }
+                org_badge: { type: string, maxLength: 40 }
+                apply_as_driver: { type: boolean }
+                car_model: { type: string, maxLength: 60 }
+                car_color: { type: string, maxLength: 30 }
+                plate_number: { type: string, maxLength: 16 }
+                accepted_terms: { const: true }
+      responses: { '201': { $ref: '#/components/responses/Session' }, '400': { $ref: '#/components/responses/Error' }, '409': { $ref: '#/components/responses/Error' } }
+  /api/auth/logout:
+    post: { tags: [auth], summary: Sign out this device, responses: { '200': { $ref: '#/components/responses/Ok' } } }
+  /api/auth/logout-all:
+    post: { tags: [auth], summary: Sign out every device, responses: { '200': { $ref: '#/components/responses/Ok' } } }
+  /api/auth/otp/request:
+    post: { tags: [auth], summary: Send a phone-verification SMS code (60 s cooldown, 5 per hour), responses: { '200': { $ref: '#/components/responses/Ok' }, '429': { $ref: '#/components/responses/Error' } } }
+  /api/auth/otp/verify:
+    post:
+      tags: [auth]
+      summary: Confirm the phone-verification code
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [code], properties: { code: { type: string, pattern: '^\d{6}$' } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '400': { $ref: '#/components/responses/Error' } }
+  /api/auth/password/forgot:
+    post:
+      tags: [auth]
+      security: []
+      summary: Send a reset code by SMS (always returns the same answer)
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [phoneDigits], properties: { phoneDigits: { $ref: '#/components/schemas/PhoneDigits' } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/auth/password/reset:
+    post:
+      tags: [auth]
+      security: []
+      summary: Set a new password with the SMS code. Signs out every device.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [phoneDigits, code, newPassword], properties: { phoneDigits: { $ref: '#/components/schemas/PhoneDigits' }, code: { type: string, pattern: '^\d{6}$' }, newPassword: { $ref: '#/components/schemas/NewPassword' } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '400': { $ref: '#/components/responses/Error' } }
+  /api/auth/password/change:
+    post:
+      tags: [auth]
+      summary: Change password. Signs out every device, including this one.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [currentPassword, newPassword], properties: { currentPassword: { type: string }, newPassword: { $ref: '#/components/schemas/NewPassword' } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '401': { $ref: '#/components/responses/Error' } }
+
+  # ── Account ─────────────────────────────────────────────────────────────────
+  /api/account/delete:
+    post:
+      tags: [account]
+      summary: Delete my account (purged after 30 days)
+      description: Cancels future bookings and rides, signs out everywhere. Admin accounts cannot self-delete.
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [password], properties: { password: { type: string } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '401': { $ref: '#/components/responses/Error' } }
+  /api/devices:
+    post:
+      tags: [account]
+      summary: Register an FCM push token
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string }, platform: { enum: [android, ios, web] } } } } } }
+      responses: { '201': { $ref: '#/components/responses/Ok' } }
+    delete:
+      tags: [account]
+      summary: Remove an FCM push token
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+
+  # ── Rides ───────────────────────────────────────────────────────────────────
+  /api/rides:
+    get:
+      tags: [rides]
+      security: [{ bearer: [] }, {}]
+      summary: Ride board. Never contains phone numbers; live GPS only for your own trips.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/OkEnvelope'
+                  - properties:
+                      data:
+                        type: object
+                        properties:
+                          rides: { type: array, items: { $ref: '#/components/schemas/Ride' } }
+                          driversById: { type: object, additionalProperties: { $ref: '#/components/schemas/PublicDriver' } }
+    post:
+      tags: [rides]
+      summary: Offer a ride (verified drivers only; 30 per day)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [start_location, destination, total_seats, fare_per_seat]
+              properties:
+                ride_type: { enum: [inter_city, intra_city] }
+                start_location: { type: string, maxLength: 100 }
+                destination: { type: string, maxLength: 100 }
+                start_coords: { $ref: '#/components/schemas/GeoPoint' }
+                dest_coords: { $ref: '#/components/schemas/GeoPoint' }
+                waypoints: { type: array, items: { type: object, properties: { name: { type: string }, eta: { type: string }, coords: { $ref: '#/components/schemas/GeoPoint' } } } }
+                ride_date: { type: string, format: date, description: From yesterday to 60 days ahead }
+                departure_time: { type: string, example: '08:30 AM' }
+                is_recurring: { type: boolean }
+                total_seats: { type: integer, minimum: 1, maximum: 4 }
+                fare_per_seat: { type: integer, minimum: 50, maximum: 50000 }
+                notes: { type: string, maxLength: 300 }
+      responses: { '201': { $ref: '#/components/responses/Ok' }, '403': { $ref: '#/components/responses/Error' } }
+  /api/rides/{id}:
+    patch:
+      tags: [rides]
+      summary: Edit my ride (fare locked once anyone has booked; seats cannot change)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, properties: { notes: { type: string }, fare_per_seat: { type: integer }, status: { const: completed } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '409': { $ref: '#/components/responses/Error' } }
+  /api/rides/{id}/cancel:
+    post:
+      tags: [rides]
+      summary: Cancel my ride (cancels and refunds every booking, notifies passengers)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/rides/{id}/stage:
+    post:
+      tags: [rides]
+      summary: Advance the trip stage (driver only, forward only). in_progress needs a passenger's PIN.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [stage], properties: { stage: { $ref: '#/components/schemas/TripStage' }, bookingPin: { type: string } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '401': { $ref: '#/components/responses/Error' }, '409': { $ref: '#/components/responses/Error' } }
+  /api/rides/{id}/location:
+    post:
+      tags: [rides]
+      summary: Driver GPS update (only while driver_on_way, driver_arrived or in_progress)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [lat, lng], properties: { lat: { type: number }, lng: { type: number }, heading: { type: number } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '403': { $ref: '#/components/responses/Error' }, '409': { $ref: '#/components/responses/Error' } }
+  /api/rides/{id}/tracking:
+    get:
+      tags: [rides]
+      summary: Live trip state (ride participants only)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '403': { $ref: '#/components/responses/Error' } }
+  /api/my-rides:
+    get:
+      tags: [rides]
+      summary: My bookings (as passenger) and bookings on my rides (as driver)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/OkEnvelope'
+                  - properties:
+                      data:
+                        type: object
+                        properties:
+                          bookings: { type: array, items: { $ref: '#/components/schemas/PassengerBooking' } }
+                          driverBookings: { type: array, items: { $ref: '#/components/schemas/DriverBooking' } }
+
+  # ── Bookings ────────────────────────────────────────────────────────────────
+  /api/bookings:
+    post:
+      tags: [bookings]
+      summary: Book seats (atomic; can never oversell)
+      description: Errors 409 CAR_FULL, RIDE_CLOSED, OWN_RIDE, DUPLICATE_BOOKING; 402 INSUFFICIENT_FUNDS; 400 PAYMENT_METHOD_UNAVAILABLE.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rideId, seatsBooked]
+              properties:
+                rideId: { type: string }
+                seatsBooked: { type: integer, minimum: 1, maximum: 4 }
+                pickupStop: { type: string }
+                pickupCoords: { $ref: '#/components/schemas/GeoPoint' }
+                paymentMethod: { $ref: '#/components/schemas/PaymentMethod' }
+                paymentChannel: { enum: [jazzcash, easypaisa, bank_raast] }
+                paymentReference: { type: string }
+      responses:
+        '201':
+          description: Booked
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/OkEnvelope'
+                  - properties:
+                      data:
+                        type: object
+                        properties:
+                          booking: { $ref: '#/components/schemas/PassengerBooking' }
+                          ride: { $ref: '#/components/schemas/Ride' }
+                          notifications: { type: array, items: { $ref: '#/components/schemas/Notification' } }
+                          wallet_balance_pkr: { type: integer }
+        '402': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /api/bookings/{id}/cancel:
+    post:
+      tags: [bookings]
+      summary: Cancel a booking (passenger or driver). Wallet payments are refunded; phone numbers are hidden again.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/bookings/{id}/messages:
+    get:
+      tags: [bookings]
+      summary: Chat history and the other party's phone (confirmed bookings, passenger or driver only)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '403': { $ref: '#/components/responses/Error' } }
+    post:
+      tags: [bookings]
+      summary: Send a chat message (REST fallback for the WebSocket)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [message], properties: { message: { type: string, maxLength: 800 }, clientMsgId: { type: string, description: Idempotency key } } } } } }
+      responses: { '201': { $ref: '#/components/responses/Ok' } }
+  /api/bookings/{id}/verify-pin:
+    post:
+      tags: [bookings]
+      summary: Driver checks the passenger's pickup PIN (locked after 5 wrong tries)
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [pin], properties: { pin: { type: string } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '401': { $ref: '#/components/responses/Error' }, '429': { $ref: '#/components/responses/Error' } }
+  /api/bookings/{id}/sos:
+    post:
+      tags: [safety]
+      summary: Raise an SOS. Alerts the safety team and SMSes the emergency contact a live-trip link.
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { content: { application/json: { schema: { type: object, properties: { lat: { type: number }, lng: { type: number }, note: { type: string, maxLength: 300 } } } } } }
+      responses: { '201': { $ref: '#/components/responses/Ok' } }
+  /api/ratings:
+    post:
+      tags: [bookings]
+      summary: Rate the driver after a completed trip (once per booking)
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [bookingId, stars], properties: { bookingId: { type: string }, stars: { type: integer, minimum: 1, maximum: 5 }, comment: { type: string, maxLength: 300 } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '409': { $ref: '#/components/responses/Error' } }
+
+  # ── Profile & notifications ─────────────────────────────────────────────────
+  /api/notifications:
+    get: { tags: [profile], summary: My notifications, responses: { '200': { $ref: '#/components/responses/Ok' } } }
+  /api/notifications/read:
+    post:
+      tags: [profile]
+      summary: Mark one (id) or all notifications read
+      requestBody: { content: { application/json: { schema: { type: object, properties: { id: { type: string } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/profile:
+    patch:
+      tags: [profile]
+      summary: Update my profile. Changing the vehicle sends a verified driver back to review.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                full_name: { type: string }
+                org_badge: { type: string }
+                avatar_url: { type: string, description: 'data:image/(png|jpeg|webp);base64 URL, max ~300 KB' }
+                car_model: { type: string }
+                car_color: { type: string }
+                plate_number: { type: string }
+                emergency_contact_name: { type: string }
+                emergency_contact_phone: { type: string, description: Pakistani mobile number }
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/profile/driver-application:
+    post:
+      tags: [profile]
+      summary: Apply to drive (all 4 documents must be uploaded first)
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [car_model, car_color, plate_number], properties: { car_model: { type: string }, car_color: { type: string }, plate_number: { type: string } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/complaints:
+    post:
+      tags: [profile]
+      summary: File a complaint (10 per day)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [description]
+              properties:
+                ride_id: { type: string }
+                driver_name: { type: string }
+                driver_plate: { type: string }
+                route_summary: { type: string }
+                category: { enum: [fare_overcharge, driver_behavior, route_issue, safety_concern, other] }
+                description: { type: string, minLength: 10, maxLength: 1500 }
+      responses: { '201': { $ref: '#/components/responses/Ok' } }
+  /api/complaints/my:
+    get: { tags: [profile], summary: My complaints, responses: { '200': { $ref: '#/components/responses/Ok' } } }
+
+  # ── Documents ───────────────────────────────────────────────────────────────
+  /api/documents/upload:
+    post:
+      tags: [documents]
+      summary: Upload a KYC document (JPEG/PNG/WebP/PDF, max 5 MB). Encrypted at rest.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [docKind, dataBase64]
+              properties:
+                docKind: { enum: [cnic, license, vehicle_card, face_selfie] }
+                fileName: { type: string }
+                dataBase64: { type: string, description: Base64 or a data URL }
+      responses: { '201': { $ref: '#/components/responses/Ok' }, '400': { $ref: '#/components/responses/Error' } }
+  /api/documents/{docId}:
+    get:
+      tags: [documents]
+      summary: Download a document (owner or 2FA admin; admin views are audit-logged)
+      parameters: [{ name: docId, in: path, required: true, schema: { type: string } }]
+      responses:
+        '200': { description: The file, content: { application/octet-stream: {} } }
+        '403': { $ref: '#/components/responses/Error' }
+
+  # ── Public safety link ──────────────────────────────────────────────────────
+  /api/safety/track/{shareToken}:
+    get:
+      tags: [safety]
+      security: []
+      summary: Live trip for a shared link (no phone numbers; expires 24 h after the trip)
+      parameters: [{ name: shareToken, in: path, required: true, schema: { type: string, pattern: '^[a-f0-9]{32,64}$' } }]
+      responses: { '200': { $ref: '#/components/responses/Ok' }, '404': { $ref: '#/components/responses/Error' } }
+
+  # ── Admin (2FA session required) ────────────────────────────────────────────
+  /api/admin/overview:
+    get: { tags: [admin], summary: Complaints, driver applicants and open SOS alerts, responses: { '200': { $ref: '#/components/responses/Ok' }, '403': { $ref: '#/components/responses/Error' } } }
+  /api/admin/drivers/{id}/verify:
+    post:
+      tags: [admin]
+      summary: Approve or reject a driver application
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [decision], properties: { decision: { enum: [approved, rejected] }, reason: { type: string, maxLength: 300 } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/admin/complaints/{id}:
+    patch:
+      tags: [admin]
+      summary: Update a complaint's status
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      requestBody: { required: true, content: { application/json: { schema: { type: object, required: [status], properties: { status: { enum: [received, under_review, resolved] } } } } } }
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/admin/safety-alerts:
+    get: { tags: [admin], summary: SOS alerts, responses: { '200': { $ref: '#/components/responses/Ok' } } }
+  /api/admin/safety-alerts/{id}/resolve:
+    post:
+      tags: [admin]
+      summary: Resolve an SOS alert
+      parameters: [{ $ref: '#/components/parameters/Id' }]
+      responses: { '200': { $ref: '#/components/responses/Ok' } }
+  /api/admin/audit-log:
+    get: { tags: [admin], summary: Latest audit-log entries, responses: { '200': { $ref: '#/components/responses/Ok' } } }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, description: 'Access token "rm1.…" (15 min)' }
+    refreshCookie: { type: apiKey, in: cookie, name: rm_refresh }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, maxLength: 100 } }
+  requestBodies:
+    DemoLogin:
+      required: true
+      content: { application/json: { schema: { type: object, required: [accountId], properties: { accountId: { enum: [user-passenger-1, driver-1] } } } } }
+  responses:
+    Ok:
+      description: Success
+      content: { application/json: { schema: { $ref: '#/components/schemas/OkEnvelope' } } }
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
+    Session:
+      description: Signed in
+      headers:
+        Set-Cookie: { description: 'Web only: rm_refresh=…; HttpOnly; Secure; SameSite=Lax; Path=/api/auth', schema: { type: string } }
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/OkEnvelope'
+              - properties: { data: { $ref: '#/components/schemas/Session' } }
+  schemas:
+    OkEnvelope:
+      type: object
+      required: [ok, data]
+      properties: { ok: { const: true }, data: {} }
+    ErrorEnvelope:
+      type: object
+      required: [ok, error, code]
+      properties:
+        ok: { const: false }
+        error: { type: string, description: Safe to show to the user }
+        code:
+          type: string
+          examples: [VALIDATION_ERROR, INVALID_JSON, PAYLOAD_TOO_LARGE, UNAUTHENTICATED, TOKEN_EXPIRED, SESSION_REVOKED, FORBIDDEN, MFA_REQUIRED, NOT_FOUND, RATE_LIMITED, CSRF_ORIGIN_REJECTED, PHONE_TAKEN, WEAK_PASSWORD, CAR_FULL, DUPLICATE_BOOKING, PIN_LOCKED]
+        details: { type: array, items: { type: object, properties: { field: { type: string }, message: { type: string } } } }
+        requestId: { type: string }
+    Session:
+      type: object
+      properties:
+        user: { $ref: '#/components/schemas/User' }
+        sessionToken: { type: string }
+        expiresIn: { type: integer, description: Seconds }
+        refreshToken: { type: string, description: 'Only with X-Client-Platform: mobile' }
+    PhoneDigits: { type: string, description: 'Pakistani mobile: 3XXXXXXXXX, 03XXXXXXXXX or +923XXXXXXXXX', example: '3001234567' }
+    PhonePassword:
+      type: object
+      required: [phoneDigits, password]
+      properties: { phoneDigits: { $ref: '#/components/schemas/PhoneDigits' }, password: { type: string, maxLength: 128 } }
+    NewPassword: { type: string, minLength: 8, maxLength: 128, description: Needs upper case, lower case, a digit and a symbol }
+    PaymentMethod: { enum: [cash, wallet, online], description: Production pilot allows cash only }
+    TripStage: { enum: [scheduled, driver_on_way, driver_arrived, in_progress, completed] }
+    GeoPoint:
+      type: object
+      required: [lat, lng]
+      properties: { lat: { type: number, minimum: -90, maximum: 90 }, lng: { type: number, minimum: -180, maximum: 180 } }
+    User:
+      type: object
+      description: The signed-in user's own profile
+      properties:
+        id: { type: string }
+        full_name: { type: string }
+        phone_whatsapp: { type: string, example: '+92 300 1234567' }
+        phone_verified: { type: boolean }
+        role: { enum: [passenger, driver_and_passenger, admin] }
+        driver_verification_status: { enum: [none, pending, approved, rejected] }
+        is_verified: { type: boolean }
+        wallet_balance_pkr: { type: integer }
+        rating: { type: number }
+        total_ratings: { type: integer }
+    PublicDriver:
+      type: object
+      description: What anyone may see about a driver (no phone, documents or wallet)
+      properties:
+        id: { type: string }
+        full_name: { type: string }
+        avatar_url: { type: string }
+        is_verified: { type: boolean }
+        car_model: { type: string }
+        car_color: { type: string }
+        plate_number: { type: string }
+        rating: { type: number }
+        total_ratings: { type: integer }
+    Ride:
+      type: object
+      properties:
+        id: { type: string }
+        driver_id: { type: string }
+        ride_type: { enum: [inter_city, intra_city] }
+        start_location: { type: string }
+        destination: { type: string }
+        start_coords: { $ref: '#/components/schemas/GeoPoint' }
+        dest_coords: { $ref: '#/components/schemas/GeoPoint' }
+        waypoints: { type: array, items: { type: object } }
+        ride_date: { type: string, format: date }
+        departure_time: { type: string }
+        total_seats: { type: integer }
+        available_seats: { type: integer }
+        fare_per_seat: { type: integer }
+        status: { enum: [active, full, completed, cancelled] }
+        trip_stage: { $ref: '#/components/schemas/TripStage' }
+        live_driver_location: { type: object, description: Only for the driver and confirmed passengers }
+        notes: { type: string }
+    BookingBase:
+      type: object
+      properties:
+        id: { type: string }
+        ride_id: { type: string }
+        passenger_id: { type: string }
+        pickup_stop: { type: string }
+        seats_booked: { type: integer }
+        total_fare_pkr: { type: integer }
+        payment_method: { $ref: '#/components/schemas/PaymentMethod' }
+        payment_status: { enum: [pending, paid, refunded] }
+        status: { enum: [confirmed, cancelled] }
+        created_at: { type: string, format: date-time }
+        rating_submitted: { type: boolean }
+    PassengerBooking:
+      allOf:
+        - $ref: '#/components/schemas/BookingBase'
+        - type: object
+          properties:
+            ride_pin: { type: string, description: Only while confirmed. Give it to the driver at pickup. }
+            live_share_token: { type: string, description: Only while confirmed }
+            driver_phone: { type: string, description: Only while confirmed }
+    DriverBooking:
+      allOf:
+        - $ref: '#/components/schemas/BookingBase'
+        - type: object
+          description: Never contains the passenger's PIN or share token
+          properties:
+            passenger_name: { type: string }
+            passenger_phone: { type: string, description: Only while confirmed }
+    Notification:
+      type: object
+      properties:
+        id: { type: string }
+        type: { type: string }
+        title: { type: string }
+        message: { type: string }
+        read: { type: boolean }
+        created_at: { type: string, format: date-time }
