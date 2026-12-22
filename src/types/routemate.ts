@@ -1,7 +1,7 @@
 export type UserRole = 'passenger' | 'driver_and_passenger' | 'admin';
 export type DriverVerificationStatus = 'none' | 'pending' | 'approved' | 'rejected';
 export type RideType = 'inter_city' | 'intra_city';
-export type RideStatus = 'active' | 'full' | 'completed';
+export type RideStatus = 'active' | 'full' | 'completed' | 'cancelled';
 export type TripStage =
   | 'scheduled'
   | 'driver_on_way'
