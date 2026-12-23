@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local data (dev database, uploaded KYC documents)
+.data/
+private_uploads/
+dist-server/

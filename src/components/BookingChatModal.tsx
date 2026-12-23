@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Check, Copy, Phone, Send, ShieldCheck, X } from 'lucide-react';
-import { apiFetch, getSessionToken } from '../lib/api';
+import { apiFetch, getSessionToken, getWsUrl } from '../lib/api';
 import { Booking, BookingChatMessage, Ride } from '../types/routemate';
 
 interface BookingChatModalProps {
@@ -64,8 +64,7 @@ export function BookingChatModal({
       }
     })();
 
-    const wsProto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const ws = new WebSocket(`${wsProto}//${window.location.host}/ws/chat`);
+    const ws = new WebSocket(getWsUrl());
     wsRef.current = ws;
 
     ws.onopen = () => {

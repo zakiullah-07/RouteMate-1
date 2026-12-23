@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-server
+.data
+private_uploads
+.git
+.env
+.env.*
+!.env.example
+tests
+*.log
+RouteMate-Investor-Brief.pdf
